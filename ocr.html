@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Live OCR</title>
+    <link rel="stylesheet" href="ocr.css">
+  </head>
+  <body>
+    <header class="ocr-bar">
+      <div>
+        <p class="eyebrow">Web Pro Toolkit</p>
+        <h1>Live OCR</h1>
+      </div>
+      <div class="actions">
+        <button class="primary" id="runButton" type="button">Run OCR</button>
+        <button class="tool" id="copyButton" type="button">Copy Text</button>
+        <button class="tool" id="clearButton" type="button">Clear</button>
+        <button class="primary" id="saveButton" type="button">Save TXT</button>
+      </div>
+    </header>
+
+    <main class="ocr-layout">
+      <section class="preview-panel">
+        <h2>Captured page</h2>
+        <div class="canvas-frame">
+          <canvas id="ocrCanvas"></canvas>
+        </div>
+      </section>
+      <section class="result-panel">
+        <div class="result-heading">
+          <h2>Detected text</h2>
+          <span id="ocrStatus">Loading...</span>
+        </div>
+        <textarea id="ocrResult" readonly></textarea>
+      </section>
+    </main>
+
+    <p class="toast" id="toast" role="status"></p>
+    <script src="vendor/tesseract/tesseract.min.js"></script>
+    <script src="ocr.js"></script>
+  </body>
+</html>

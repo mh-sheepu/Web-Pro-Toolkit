@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Screenshot Editor</title>
+    <link rel="stylesheet" href="editor.css">
+  </head>
+  <body>
+    <header class="editor-bar">
+      <div>
+        <p class="eyebrow">Web Pro Toolkit</p>
+        <h1>Screenshot editor</h1>
+      </div>
+      <nav class="toolbar" aria-label="Screenshot tools">
+        <button class="tool is-active" type="button" data-tool="rect">Rectangle</button>
+        <button class="tool" type="button" data-tool="circle">Circle</button>
+        <button class="tool" type="button" data-tool="line">Line</button>
+        <label class="color-control" for="strokeColor">Color</label>
+        <input id="strokeColor" type="color" value="#ef4444">
+        <label class="size-control" for="strokeSize">Size</label>
+        <input id="strokeSize" type="range" min="2" max="24" step="1" value="5">
+        <output id="strokeSizeValue" for="strokeSize">5px</output>
+        <button class="tool" id="undoButton" type="button">Undo</button>
+        <button class="tool" id="clearButton" type="button">Clear</button>
+        <button class="primary" id="saveButton" type="button">Save PNG</button>
+      </nav>
+    </header>
+
+    <main class="canvas-shell">
+      <div class="canvas-frame">
+        <canvas id="screenshotCanvas"></canvas>
+      </div>
+      <p class="empty-state" id="emptyState">Loading screenshot...</p>
+    </main>
+
+    <p class="toast" id="toast" role="status"></p>
+    <script src="editor.js"></script>
+  </body>
+</html>

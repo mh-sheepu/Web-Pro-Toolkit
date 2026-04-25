@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Pro Toolkit</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Web Pro Toolkit</p>
+          <h1>Color, capture, OCR.</h1>
+        </div>
+        <div class="status-pill" id="planStatus">Trial</div>
+      </header>
+
+      <section class="trial-panel" id="trialPanel">
+        <div>
+          <p class="panel-label" id="trialLabel">7-day trial</p>
+          <p class="panel-copy" id="trialCopy">Loading license status...</p>
+        </div>
+        <button class="ghost-button" id="upgradeButton" type="button">Upgrade</button>
+      </section>
+
+      <section class="tool-grid">
+        <button class="tool-card" id="pickColorButton" type="button">
+          <span class="tool-icon">#</span>
+          <span>
+            <strong>Pick Color</strong>
+            <small>Use Chrome EyeDropper</small>
+          </span>
+        </button>
+
+        <button class="tool-card" id="screenshotButton" type="button">
+          <span class="tool-icon">▣</span>
+          <span>
+            <strong>Screenshot</strong>
+            <small>Ctrl+Shift+S for quick capture</small>
+          </span>
+        </button>
+
+        <button class="tool-card" id="ocrButton" type="button">
+          <span class="tool-icon">T</span>
+          <span>
+            <strong>OCR</strong>
+            <small>Read text from screenshot</small>
+          </span>
+        </button>
+
+        <button class="tool-card" id="seoButton" type="button">
+          <span class="tool-icon">SEO</span>
+          <span>
+            <strong>SEO Audit</strong>
+            <small>Title, meta, headings, links</small>
+          </span>
+        </button>
+      </section>
+
+      <section class="screenshot-panel">
+        <div class="capture-tabs">
+          <button class="is-active" type="button">
+            <span class="tab-icon">▣</span>
+            Capture
+          </button>
+          <button class="coming-soon-trigger" id="recordButton" type="button" aria-label="Record coming soon">
+            <span class="tab-icon">●</span>
+            <span class="record-label">Record</span>
+            <span class="coming-soon-label">Coming soon</span>
+          </button>
+        </div>
+        <div class="capture-grid">
+          <button class="capture-card is-active" type="button" data-screenshot-mode="visible">
+            <span class="capture-icon">▤</span>
+            <strong>Visible Part</strong>
+          </button>
+          <button class="capture-card" type="button" data-screenshot-mode="full">
+            <span class="capture-icon">▧</span>
+            <strong>Full Page</strong>
+          </button>
+          <button class="capture-card" type="button" data-screenshot-mode="selected">
+            <span class="capture-icon">□</span>
+            <strong>Selected Area</strong>
+          </button>
+        </div>
+        <p class="capture-hint">Shortcut: Ctrl+Shift+S</p>
+      </section>
+
+      <section class="color-panel">
+        <div class="color-preview" id="colorPreview"></div>
+        <div class="color-meta">
+          <label for="hexValue">Selected color</label>
+          <div class="copy-row">
+            <input id="hexValue" type="text" readonly value="#2563EB">
+            <button class="icon-button" id="copyColorButton" title="Copy color" type="button">Copy</button>
+          </div>
+          <div class="format-list">
+            <button type="button" data-format="hex">HEX</button>
+            <button type="button" data-format="rgb">RGB</button>
+            <button type="button" data-format="hsl">HSL</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="history-panel">
+        <div class="section-heading">
+          <h2>Color history</h2>
+          <button class="text-button" id="clearHistoryButton" type="button">Clear</button>
+        </div>
+        <div class="swatch-list" id="swatchList"></div>
+      </section>
+
+      <section class="ocr-panel">
+        <div class="section-heading">
+          <h2>Live OCR</h2>
+          <div class="heading-actions">
+            <button class="text-button" id="clearOcrButton" type="button">Clear</button>
+            <button class="text-button" id="copyOcrButton" type="button">Copy</button>
+          </div>
+        </div>
+        <div class="mode-grid ocr-mode-grid">
+          <button type="button" data-ocr-mode="visible">Visible</button>
+          <button type="button" data-ocr-mode="selected">Select area</button>
+          <button type="button" data-ocr-mode="full">Full page</button>
+        </div>
+        <textarea id="ocrText" readonly placeholder="Open Live OCR, click Run OCR, then the detected text will appear here."></textarea>
+      </section>
+
+      <section class="seo-panel">
+        <div class="section-heading">
+          <h2>SEO audit</h2>
+          <button class="text-button" id="copySeoButton" type="button">Copy</button>
+        </div>
+        <div class="seo-score">
+          <strong id="seoScore">--</strong>
+          <span id="seoSummary">Run an SEO audit on the active page.</span>
+        </div>
+        <div class="seo-filter" aria-label="SEO result filter">
+          <button class="is-active" type="button" data-seo-filter="all">All</button>
+          <button type="button" data-seo-filter="fix">Fix</button>
+          <button type="button" data-seo-filter="pass">Pass</button>
+        </div>
+        <div class="seo-tabs" aria-label="SEO details">
+          <button type="button" data-seo-tab="headers">Headers</button>
+          <button type="button" data-seo-tab="images">Images</button>
+          <button type="button" data-seo-tab="links">Links</button>
+          <button type="button" data-seo-tab="social">Social</button>
+          <button class="is-active" type="button" data-seo-tab="tools">Tools</button>
+        </div>
+        <div class="seo-tab-panel" id="seoTabPanel"></div>
+        <div class="seo-metrics" id="seoMetrics"></div>
+        <div class="seo-list" id="seoList"></div>
+        <div class="seo-detail-content" id="seoDetailContent"></div>
+      </section>
+
+      <section class="license-panel" id="licensePanel" hidden>
+        <label for="licenseKey">Paid license key</label>
+        <div class="copy-row">
+          <input id="licenseKey" type="text" placeholder="PRO-XXXX-XXXX-XXXX">
+          <button class="primary-button" id="activateButton" type="button">Activate</button>
+        </div>
+        <p class="fine-print">Connect this screen to your real payment processor before publishing.</p>
+      </section>
+
+      <footer class="credit">Developed by Mahmudul Hasan Sheepu</footer>
+
+      <p class="toast" id="toast" role="status"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
